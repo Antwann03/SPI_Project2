@@ -1,0 +1,30 @@
+04:14:16 **** Incremental Build of configuration Debug for project spi_project2_app ****
+make all 
+make --no-print-directory pre-build
+a9-linaro-pre-build-step
+' '
+make --no-print-directory main-build
+'Building file: ../src/helloworld.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/helloworld.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Xilinx/ECE520/SPI_project2_soc_aaj/SPI_Project2_vitis/SPI_Project2_plat/export/SPI_Project2_plat/sw/SPI_Project2_plat/standalone_domain/bspinclude/include -MMD -MP -MF"src/helloworld.d" -MT"src/helloworld.o" -o "src/helloworld.o" "../src/helloworld.c"
+'Finished building: ../src/helloworld.c'
+' '
+'Building file: ../src/platform.c'
+'Invoking: ARM v7 gcc compiler'
+arm-none-eabi-gcc -Wall -O0 -g3 -c -fmessage-length=0 -MT"src/platform.o" -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -IC:/Xilinx/ECE520/SPI_project2_soc_aaj/SPI_Project2_vitis/SPI_Project2_plat/export/SPI_Project2_plat/sw/SPI_Project2_plat/standalone_domain/bspinclude/include -MMD -MP -MF"src/platform.d" -MT"src/platform.o" -o "src/platform.o" "../src/platform.c"
+'Finished building: ../src/platform.c'
+' '
+'Building target: spi_project2_app.elf'
+'Invoking: ARM v7 gcc linker'
+arm-none-eabi-gcc -mcpu=cortex-a9 -mfpu=vfpv3 -mfloat-abi=hard -Wl,-build-id=none -specs=Xilinx.spec -Wl,-T -Wl,../src/lscript.ld -LC:/Xilinx/ECE520/SPI_project2_soc_aaj/SPI_Project2_vitis/SPI_Project2_plat/export/SPI_Project2_plat/sw/SPI_Project2_plat/standalone_domain/bsplib/lib -o "spi_project2_app.elf"  ./src/helloworld.o ./src/platform.o   -Wl,--start-group,-lxil,-lgcc,-lc,--end-group
+'Finished building target: spi_project2_app.elf'
+' '
+'Invoking: ARM v7 Print Size'
+arm-none-eabi-size spi_project2_app.elf  |tee "spi_project2_app.elf.size"
+   text	   data	    bss	    dec	    hex	filename
+  75383	   2552	  22640	 100575	  188df	spi_project2_app.elf
+'Finished building: spi_project2_app.elf.size'
+' '
+
+04:14:20 Build Finished (took 4s.265ms)
+
