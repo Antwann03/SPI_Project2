@@ -7,8 +7,30 @@ The SPI Master module developed in Part 1 is integrated into the Vivado Block De
 
 ## Verification And Results
 
+#### Figure 1: BlockDesign RTL 
+![Block kDesign](screenshots/UpdatedBlockDesignSPI_Project2_aaj.png)
+
+#### Figure 2: Hardware Demo Serial Terminal Startup and SPI Enable
+
+![Vitis 2](screenshots/Vitis_ss_1.png)
+
+#### Figure 3: Hardware Demo CLK_DIV Input Validation
+
+![Vitis 3](screenshots/Vitis_ss_2.png)
+
+#### Figure 4: Hardware Demo Burst Read Completion, Menu Reprint, and Software Reset
+
+![Vitis 4](screenshots/Vitis_ss_3.png)
+
+
 ## Known Issues and Limtitations
 One issue encountered was in the IP packager — the Software Drivers tab must have its driver set to none. No BSP driver is needed since the IP connects directly over AXI-Lite and does not use interrupts.
+
+During integration, the SPI ports (sclk, cs_n, mosi, miso) were not visible in the Vivado block design after packaging. The root cause was that the IP packager does not automatically register custom ports added to the HDL after initial packaging they must be manually added to the <spirit:ports> section of component.xml. Errors introduced during manual XML editing (duplicate closing tags, missing </spirit:ports>, typos) required careful correction before the ports appeared on the IP block.
+
+For simulation, the IP HDL files from the IP repository `ip_repo/spi_controller_aaj_1_0/hdl/` must be explicitly added to the sim fileset, and BD output products must be generated via generate_target all [get_files spi_project2_bd_aaj.bd] before elaboration succeeds. The default simulation runtime of 1000ns is insufficient for a 16-bit SPI transfer at CLK_DIV=6 at least 100µs is needed for the BUSY flag to clear.
+
+
 
 ## References
 
