@@ -23,6 +23,14 @@ The SPI Master module developed in Part 1 is integrated into the Vivado Block De
 ![Vitis 4](screenshots/Vitis_ss_3.png)
 
 
+
+#### Figure 5: Hardware Demo — Live Light Sensor Readings (Ambient and Bright Light)
+![Vitis 5](screenshots/Vitis_ReadingLightTerminal.png)
+ 
+#### Figure 6: Hardware Demo — Live Light Sensor Readings (Covered Sensor = 0)
+![Vitis 6](screenshots/Vitis_ReadingLightTerminalPt2.png)
+ 
+
 ## Known Issues and Limtitations
 One issue encountered was in the IP packager — the Software Drivers tab must have its driver set to none. No BSP driver is needed since the IP connects directly over AXI-Lite and does not use interrupts.
 
@@ -30,7 +38,7 @@ During integration, the SPI ports (sclk, cs_n, mosi, miso) were not visible in t
 
 For simulation, the IP HDL files from the IP repository `ip_repo/spi_controller_aaj_1_0/hdl/` must be explicitly added to the sim fileset, and BD output products must be generated via generate_target all [get_files spi_project2_bd_aaj.bd] before elaboration succeeds. The default simulation runtime of 1000ns is insufficient for a 16-bit SPI transfer at CLK_DIV=6 at least 100µs is needed for the BUSY flag to clear.
 
-
+The `spi_master` module (and its four submodules: `spi_clk_div`, `spi_cs_ctrl`, `spi_shift_reg`, `spi_fsm`) must be manually added to the IP's `hdl/` folder and registered in the IP Packager File Groups under Synthesis. Without this step, Vivado synthesizes `spi_master` as an empty black box, causing CS_N to never toggle and RX to always read 0x0000.
 
 ## References
 
